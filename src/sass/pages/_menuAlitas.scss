@@ -1,0 +1,559 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// 1. BASE DE LA PÁGINA
+.menu-page {
+    background-color: $bg-dark-base;
+    color: $text-light-primary;
+    font-family: $roboto-font;
+    min-height: 100vh;
+}
+
+// 2. HEADER DINÁMICO
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-md $space-lg;
+    background-color: rgba($bg-dark-surface, 0.9); // Ligeramente transparente
+    backdrop-filter: blur(10px); // Efecto cristal como en iOS
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+
+    h1 {
+        font-size: 1.5rem;
+        font-weight: $font-weight-black;
+        color: $text-light-primary;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .user-points {
+        font-size: 0.9rem;
+        background-color: rgba($color-primary, 0.1);
+        padding: $space-xs $space-sm;
+        border-radius: $radius-lg;
+        border: 1px solid $color-primary;
+        color: $text-light-primary;
+
+        span {
+            font-weight: $font-weight-bold;
+            color: $color-primary; // El $15.00 en naranja
+            margin-left: 5px;
+        }
+    }
+}
+
+// 3. GRID DE TARJETAS (Mobile-First)
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr; // En celular, 1 sola columna
+    gap: $space-lg;
+    padding: $space-lg;
+    max-width: $bp-desktop; // No deja que se estire infinito en monitores grandes
+    margin: 0 auto; // Centra el grid en pantallas grandes
+
+    // En Tablet, 2 columnas
+    @include breakpoint(tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    // En PC, 3 columnas
+    @include breakpoint(desktop) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+// 4. DISEÑO DE LA TARJETA (App Style)
+.food-card {
+    background-color: $bg-dark-surface;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-dark;
+    display: flex;
+    flex-direction: column;
+    transition: $transition-normal;
+
+    // Efecto de "flotar" al pasar el mouse en PC
+    @include breakpoint(tablet) {
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+    }
+
+    .food-img {
+        height: 220px;
+        background-size: cover;
+        background-position: center;
+        background-color: $bg-dark-surface-alt; // Color de fondo si la imagen tarda en cargar
+    }
+
+    .food-info {
+        padding: $space-md;
+        display: flex;
+        flex-direction: column;
+        flex: 1; // Ocupa todo el espacio restante
+
+        h3 {
+            font-size: 1.4rem;
+            color: $text-light-primary;
+            margin: 0 0 $space-xs 0;
+            font-weight: $font-weight-bold;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: $text-light-muted;
+            margin: 0 0 $space-md 0;
+            flex: 1; // Empuja el precio y botón hacia abajo para que todas las tarjetas midan igual
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: $font-weight-black;
+            color: $color-primary;
+            margin-bottom: $space-sm;
+        }
+
+        .btn-add {
+            width: 100%;
+            background-color: $color-primary;
+            color: $text-dark;
+            border: none;
+            padding: $space-sm;
+            border-radius: $radius-md;
+            font-weight: $font-weight-bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: $transition-fast;
+
+            &:hover {
+                background-color: $color-primary-hover;
+            }
+        }
+
+        .package-selector {
+            display: flex;
+            justify-content: space-between;
+            gap: $space-xs;
+            margin-bottom: $space-lg; // Un poco más de aire antes del botón "Agregar"
+            width: 100%;
+
+            .pkg-radio {
+                flex: 1; // Garantiza que los 3 bloques midan exactamente el mismo ancho
+                cursor: pointer;
+                user-select: none; // Evita que el texto se "sombree" de azul al darle clics rápidos
+                
+                input[type="radio"] {
+                    display: none;
+                }
+
+                .pkg-content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    height: 100%; // CRÍTICO: Obliga a todas las píldoras a tener la misma altura siempre
+                    padding: $space-sm 2px; // Relleno simétrico
+                    background-color: transparent;
+                    border: 2px solid rgba($text-light-primary, 0.15); // Borde de 2px da un aspecto más sólido
+                    border-radius: $radius-md;
+                    transition: $transition-fast;
+
+                    .qty {
+                        font-size: 0.85rem;
+                        color: $text-light-muted;
+                        margin: 0 0 6px 0; // Margen inferior estricto y controlado
+                        line-height: 1;    // Elimina el espacio invisible arriba y abajo del texto
+                    }
+
+                    .price {
+                        // Responsividad dinámica: mínimo 1rem, óptimo 4vw, máximo 1.25rem
+                        font-size: clamp(1rem, 4vw, 1.25rem); 
+                        font-weight: $font-weight-black;
+                        color: $text-light-primary;
+                        margin: 0; // Reseteo total
+                        line-height: 1;
+                    }
+                }
+
+                // Estado Seleccionado (Naranja BIOR)
+                input[type="radio"]:checked + .pkg-content {
+                    background-color: rgba($color-primary, 0.08); // Un fondo naranja ultra sutil
+                    border-color: $color-primary;
+
+                    .qty { color: $text-light-primary; font-weight: $font-weight-bold; }
+                    .price { color: $color-primary; }
+                }
+
+                // Efecto Hover cuando no está seleccionado
+                &:hover input[type="radio"]:not(:checked) + .pkg-content {
+                    border-color: rgba($text-light-primary, 0.4); // El borde brilla un poco en blanco
+                }
+            }
+        }
+    }
+}
+
+// 5. BOTÓN FLOTANTE (Call to Action principal)
+.cart-floating-btn {
+    position: fixed;
+    bottom: $space-lg;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    width: 90%;
+    max-width: 400px; // Evita que sea gigante en monitores de PC
+
+    a {
+        display: block;
+        text-align: center;
+        background-color: $color-primary;
+        color: $text-dark;
+        padding: $space-md;
+        border-radius: 50px; // Estilo "Píldora" muy usado en apps
+        text-decoration: none;
+        font-weight: $font-weight-black;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 10px 25px rgba($color-primary, 0.4); // Sombra que brilla naranja
+        transition: $transition-normal;
+
+        &:hover {
+            background-color: $color-primary-hover;
+            transform: scale(1.03);
+        }
+    }
+}
+
+.menu-action-bar {
+    // --- VERSIÓN MÓVIL (Barra Flotante Abajo) ---
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba($bg-dark-surface, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    z-index: 10;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
+
+    // --- VERSIÓN ESCRITORIO (Alineada al contenido) ---
+    @include breakpoint(tablet) {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        background-color: transparent;
+        backdrop-filter: none;
+        border-top: none;
+        padding: $space-md $space-lg; 
+        box-shadow: none;
+        
+        display: flex;
+        justify-content: flex-end;
+        
+        // LA CLAVE ESTÁ AQUÍ:
+        max-width: 1200px; // El mismo ancho de tus .container
+        margin: 0 auto;    // Lo centra en la pantalla
+        width: 100%;       // Asegura que ocupe el 100% hasta los 1200px
+    }
+
+    .menu-stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+
+        @include breakpoint(tablet) {
+            width: auto;
+            background-color: $bg-dark-surface;
+            padding: 10px 20px;
+            border-radius: $radius-lg;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: $shadow-dark;
+        }
+
+        .user-points {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: $text-light-muted;
+            font-size: 0.9rem;
+            font-weight: $font-weight-bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+
+            span {
+                color: $color-primary;
+                font-size: 1.1rem;
+                font-weight: $font-weight-black;
+                letter-spacing: 0;
+            }
+        }
+
+        .btn-view-order {
+            background-color: $color-primary;
+            color: $text-dark;
+            border: none;
+            border-radius: $radius-md;
+            padding: 10px 18px;
+            font-family: $roboto-font;
+            font-weight: $font-weight-black;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: $transition-fast;
+            text-transform: uppercase;
+
+            &:hover {
+                background-color: $color-primary-hover;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba($color-primary, 0.3);
+            }
+
+            &:active {
+                transform: translateY(0);
+            }
+
+            .badge {
+                background-color: $text-dark;
+                color: $color-primary;
+                padding: 4px 10px;
+                border-radius: 50px;
+                font-size: 0.85rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    }
+}
+
+.menu-footer-action {
+    padding: $space-xl 0;
+    display: flex;
+    justify-content: center;
+    background-color: $bg-dark-base; // Para que coincida con el fondo
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+    .btn-finalize {
+        display: block;
+        width: 90%;
+        max-width: 400px;
+        padding: 18px;
+        background-color: $color-primary;
+        color: $text-dark;
+        text-align: center;
+        text-decoration: none;
+        font-weight: $font-weight-black;
+        font-size: 1.1rem;
+        border-radius: 50px; // Estilo redondeado como en tu imagen
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: $transition-fast;
+        box-shadow: 0 4px 15px rgba($color-primary, 0.3);
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba($color-primary, 0.4);
+            background-color: $color-primary-hover;
+        }
+    }
+}
+
+// Contenedor oscuro de fondo
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: none; // Controlado por JS
+    
+    &.active {
+        display: block;
+        .cart-modal { transform: translateX(0); }
+    }
+}
+
+// El Cajón Lateral (Drawer)
+.cart-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 85%; // En móvil casi todo el ancho
+    max-width: 400px; // En PC se detiene aquí
+    height: 100%;
+    background-color: #121212; // Un negro más profundo
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    transform: translateX(-100%); // Escondido a la izquierda
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 15px;
+
+        h2 { color: $color-primary; font-weight: 900; margin: 0; }
+        .close-modal { 
+            background: none; border: none; color: white; 
+            font-size: 2rem; cursor: pointer; 
+        }
+    }
+
+    // Contenedor de items con scroll
+    #cart-items-container {
+        flex: 1;
+        overflow-y: auto;
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+            .item-info {
+                display: flex;
+                flex-direction: column;
+                strong { color: white; font-size: 1rem; margin-bottom: 4px; }
+                span { color: $color-primary; font-size: 0.9rem; font-weight: bold; }
+            }
+
+            .btn-remove {
+                background: rgba(255, 59, 48, 0.1);
+                border: none;
+                color: #ff3b30;
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: 0.2s;
+                &:hover { background: #ff3b30; color: white; }
+            }
+        }
+    }
+
+    // Sección inferior (Total y Botón)
+    .cart-total {
+        padding: 20px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        span:first-child { color: #aaa; }
+        #cart-total-amount { color: white; font-size: 1.5rem; font-weight: 900; }
+    }
+
+    .btn-primary {
+        background-color: $color-primary;
+        color: #000;
+        padding: 18px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 900;
+        text-transform: uppercase;
+        cursor: pointer;
+        width: 100%;
+        transition: 0.3s;
+        &:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba($color-primary, 0.3); }
+    }
+}
+
+.delivery-banner-container {
+    // LA MAGIA DEL LÍMITE:
+    max-width: 1200px; // El mismo ancho que usa tu grid de productos
+    margin: $space-md auto $space-xl; // 'auto' a los lados lo centra perfectamente
+    padding: 0 $space-sm; // Espacio lateral para que no pegue en los bordes del celular
+
+    @include breakpoint(tablet) {
+        padding: 0 $space-lg; // Espacio lateral para PC
+    }
+}
+
+.delivery-banner {
+    // Fondo premium con degradado
+    background: linear-gradient(135deg, rgba($color-primary, 0.15) 0%, rgba($bg-dark-surface, 0.6) 100%);
+    border: 1px solid rgba($color-primary, 0.4);
+    border-radius: $radius-md;
+    padding: 15px;
+    
+    // Comportamiento móvil (apilado al centro)
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    
+    // Comportamiento en PC (horizontal y alineado a la izquierda)
+    @include breakpoint(tablet) {
+        flex-direction: row; 
+        text-align: left;
+        padding: 20px 30px; // Más espacio interno para que respire
+        justify-content: flex-start;
+    }
+
+    .banner-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        @include breakpoint(tablet) {
+            flex-direction: row; // Icono y texto lado a lado
+            gap: 20px;
+        }
+    }
+
+    .banner-icon {
+        font-size: 2.2rem; // Un poco más grande para que destaque
+        filter: drop-shadow(0 2px 4px rgba($color-primary, 0.4));
+    }
+
+    .banner-text {
+        .banner-title {
+            color: $color-primary;
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+            font-weight: $font-weight-black;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            
+            @include breakpoint(tablet) {
+                font-size: 1.25rem;
+            }
+        }
+
+        .banner-subtitle {
+            color: $text-light-primary;
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+    }
+}

@@ -1,0 +1,233 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.auth-page {
+    background-color: $bg-dark-base;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: $space-lg;
+    font-family: $roboto-font;
+
+    .auth-container {
+        background-color: $bg-dark-surface;
+        padding: $space-xl;
+        border-radius: $radius-lg;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: $shadow-dark;
+        text-align: center;
+    }
+
+    .auth-header {
+        margin-bottom: $space-xl;
+        
+        .logo { 
+            font-size: 2.2rem; 
+            text-decoration: none; 
+            color: $text-light-primary; 
+            font-weight: $font-weight-black;
+            display: inline-block;
+            margin-bottom: $space-xs;
+            
+            span { color: $color-primary; }
+        }
+
+        h1 { 
+            font-size: 1.8rem; 
+            margin: 0 0 8px 0; 
+            color: $text-light-primary;
+            font-weight: $font-weight-bold;
+        }
+
+        p { 
+            color: $text-light-muted; 
+            font-size: 0.95rem; 
+            margin: 0;
+        }
+    }
+
+    .auth-form {
+        text-align: left;
+
+        .input-group {
+            margin-bottom: $space-md;
+
+            label { 
+                display: block; 
+                margin-bottom: 8px; 
+                font-size: 0.9rem; 
+                color: $text-light-muted;
+                font-weight: $font-weight-regular;
+            }
+
+            input {
+                width: 100%;
+                padding: 14px;
+                background-color: $bg-dark-surface-alt;
+                border: 1px solid rgba($text-light-primary, 0.1);
+                border-radius: $radius-md;
+                color: $text-light-primary;
+                font-family: $roboto-font;
+                font-size: 1rem;
+                transition: $transition-fast;
+
+                &::placeholder {
+                    color: rgba($text-light-primary, 0.3);
+                }
+
+                &:focus { 
+                    border-color: $color-primary; 
+                    outline: none; 
+                    background-color: rgba($bg-dark-surface-alt, 0.8);
+                    box-shadow: 0 0 0 3px rgba($color-primary, 0.2); 
+                }
+            }
+        }
+    }
+
+    .btn-primary {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background-color: $color-primary;
+        color: $text-dark;
+        border: none;
+        border-radius: $radius-md;
+        font-weight: $font-weight-bold;
+        font-size: 1.1rem;
+        cursor: pointer;
+        margin-top: $space-sm;
+        text-align: center;
+        text-decoration: none;
+        transition: $transition-fast;
+
+        &:hover {
+            background-color: $color-primary-hover;
+            transform: translateY(-2px);
+        }
+    }
+
+    .auth-footer {
+        margin-top: $space-lg;
+
+        p {
+            color: $text-light-muted;
+            font-size: 0.95rem;
+
+            a {
+                color: $color-primary;
+                text-decoration: none;
+                font-weight: $font-weight-bold;
+                transition: $transition-fast;
+
+                &:hover {
+                    color: $text-light-primary;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    // Alertas
+    .success, .error { 
+        padding: 10px;
+        border-radius: $radius-sm;
+        margin-bottom: 1rem; 
+        font-weight: $font-weight-bold;
+    }
+
+    .success { 
+        color: #4caf50; 
+        background-color: rgba(#4caf50, 0.1);
+    }
+    
+    .error { 
+        color: #f44336; 
+        background-color: rgba(#f44336, 0.1);
+    }
+
+    // Modal Pop-up
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        animation: fadeIn $transition-normal;
+
+        .modal-content {
+            background-color: $bg-dark-surface;
+            padding: $space-xl $space-lg;
+            border-radius: $radius-lg;
+            border: 1px solid rgba($color-primary, 0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+            .icon-container {
+                width: 70px;
+                height: 70px;
+                margin: 0 auto $space-md;
+                background-color: rgba($color-primary, 0.1);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: $color-primary;
+
+                svg {
+                    width: 35px;
+                    height: 35px;
+                }
+            }
+
+            h2 {
+                color: $text-light-primary;
+                font-size: 1.8rem;
+                margin-bottom: $space-xs;
+            }
+
+            p {
+                color: $text-light-muted;
+                font-size: 1rem;
+                line-height: 1.5;
+                margin-bottom: $space-lg;
+                
+                strong {
+                    color: $color-primary;
+                }
+            }
+
+            .btn-primary {
+                margin-top: $space-lg;
+            }
+        }
+    }
+}
+
+// Keyframes (Siempre en la raíz del documento)
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}

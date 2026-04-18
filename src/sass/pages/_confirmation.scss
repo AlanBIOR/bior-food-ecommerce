@@ -1,0 +1,143 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.confirmation-page {
+    background-color: $bg-dark-base;
+    padding: $space-xl 0;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Contenedor principal para centrado
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 $space-lg;
+    }
+
+    // Tarjeta de Éxito
+    .confirmation-card {
+        background-color: $bg-dark-surface;
+        border-radius: $radius-lg;
+        border: 1px solid rgba($color-primary, 0.1);
+        padding: $space-xl $space-md;
+        text-align: center;
+        box-shadow: $shadow-dark;
+        
+        @include breakpoint(tablet) {
+            padding: $space-xxl;
+        }
+
+        // Icono con animación de entrada
+        .success-icon {
+            margin-bottom: $space-lg;
+            display: inline-block;
+            
+            svg {
+                filter: drop-shadow(0 0 15px rgba(76, 217, 100, 0.3));
+                animation: popIn 0.6s $transition-bounce;
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: $font-weight-black;
+            color: $text-light-primary;
+            margin-bottom: $space-xs;
+            letter-spacing: -1px;
+
+            @include breakpoint(tablet) {
+                font-size: 3rem;
+            }
+        }
+
+        .order-number {
+            font-size: 1.1rem;
+            color: $color-primary;
+            margin-bottom: $space-xl;
+            background: rgba($color-primary, 0.1);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: $font-weight-bold;
+        }
+
+        .next-steps {
+            margin-bottom: $space-xl;
+            
+            p {
+                color: $text-light-muted;
+                font-size: 1rem;
+                line-height: 1.6;
+                margin-bottom: 10px;
+                
+                strong {
+                    color: $text-light-primary;
+                }
+            }
+        }
+
+        // Botones Responsivos
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: $space-md;
+            justify-content: center;
+
+            @include breakpoint(tablet) {
+                flex-direction: row;
+                gap: $space-lg;
+            }
+
+            .btn-primary {
+                background-color: $color-primary;
+                color: $text-dark;
+                padding: 16px 32px;
+                border-radius: $radius-md;
+                text-decoration: none;
+                font-weight: $font-weight-black;
+                transition: $transition-fast;
+                text-transform: uppercase;
+                font-size: 0.9rem;
+
+                &:hover {
+                    background-color: $color-primary-hover;
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 20px rgba($color-primary, 0.3);
+                }
+            }
+
+            .btn-outline {
+                background-color: transparent;
+                border: 2px solid rgba(255, 255, 255, 0.1);
+                color: $text-light-primary;
+                padding: 16px 32px;
+                border-radius: $radius-md;
+                text-decoration: none;
+                font-weight: $font-weight-bold;
+                transition: $transition-fast;
+                text-transform: uppercase;
+                font-size: 0.9rem;
+
+                &:hover {
+                    border-color: $text-light-primary;
+                    background-color: rgba(255, 255, 255, 0.05);
+                    transform: translateY(-3px);
+                }
+            }
+        }
+    }
+}
+
+// Keyframes para que el icono "salte" a la vista
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

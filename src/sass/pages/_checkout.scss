@@ -1,0 +1,327 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.checkout-page {
+    background-color: $bg-dark-base;
+    min-height: 100vh;
+    color: $text-light-primary;
+    padding: $space-lg 0 $space-xxl;
+    font-family: $roboto-font;
+
+    // --- CONTENEDOR PRINCIPAL ---
+    .container {
+        max-width: 1100px; // Un poco más ajustado para que se vea elegante
+        margin: 0 auto;
+        padding: 0 15px; // Espacio seguro en celular
+
+        @include breakpoint(tablet) {
+            padding: 0 $space-lg;
+        }
+    }
+
+    // --- HEADER ---
+    .checkout-header {
+        margin-bottom: $space-md;
+        text-align: center;
+
+        @include breakpoint(tablet) {
+            text-align: left;
+            margin-bottom: $space-lg;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: $font-weight-black;
+            color: $text-light-primary;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+
+            @include breakpoint(tablet) { font-size: 2.2rem; }
+        }
+    }
+
+    // --- GRID LAYOUT (Celular = 1 columna, PC = 2 columnas) ---
+    .checkout-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $space-md;
+        align-items: start; // Vital para que el sticky card funcione en PC
+
+        @include breakpoint(tablet) {
+            grid-template-columns: 1fr 360px; // Columna izq fluida, Columna der 360px
+            gap: $space-xl;
+        }
+    }
+
+    // --- COLUMNA IZQUIERDA (Detalles) ---
+    .checkout-main {
+        display: flex;
+        flex-direction: column;
+        gap: $space-md;
+
+        @include breakpoint(tablet) { gap: $space-lg; }
+    }
+
+    // Tarjetas base
+    .checkout-card {
+        background-color: $bg-dark-surface;
+        border-radius: $radius-md;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: $space-md;
+        box-shadow: $shadow-dark;
+
+        @include breakpoint(tablet) {
+            padding: $space-lg;
+            border-radius: $radius-lg;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: $space-md;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+            svg { color: $color-primary; }
+            h3 { 
+                font-size: 1.2rem; 
+                margin: 0; 
+                font-weight: $font-weight-bold; 
+            }
+        }
+    }
+
+    // --- FORMULARIO DE ENVÍO ---
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 15px;
+
+        &:last-child { margin-bottom: 0; }
+
+        label {
+            color: $text-light-muted;
+            font-size: 0.8rem;
+            font-weight: $font-weight-bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, textarea {
+            background-color: $bg-dark-base;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: $radius-sm;
+            padding: 14px;
+            color: $text-light-primary;
+            font-family: $roboto-font;
+            transition: $transition-fast;
+            font-size: 1rem;
+
+            &:focus {
+                outline: none;
+                border-color: $color-primary;
+                box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+            }
+
+            // Estilo visual para los inputs que el cliente no puede editar
+            &.input-readonly {
+                background-color: rgba(255, 255, 255, 0.02);
+                color: $text-light-muted;
+                cursor: not-allowed;
+                &:focus { border-color: rgba(255, 255, 255, 0.1); box-shadow: none; }
+            }
+        }
+
+        textarea { resize: vertical; min-height: 80px; }
+    }
+
+    // --- CHECKBOX DE PUNTOS BIOR ---
+    .points-section {
+        border-color: rgba($color-primary, 0.3); // Resaltado sutil
+        background-color: rgba($color-primary, 0.03);
+    }
+
+    .checkbox-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+
+        input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0; width: 0;
+
+            // Animación del cuadro cuando está seleccionado
+            &:checked ~ .checkmark {
+                background-color: $color-primary;
+                border-color: $color-primary;
+            }
+            &:checked ~ .checkmark:after {
+                display: block;
+            }
+        }
+
+        .checkmark {
+            height: 24px;
+            width: 24px;
+            background-color: $bg-dark-base;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            position: relative;
+            flex-shrink: 0;
+            transition: $transition-fast;
+            margin-top: 3px;
+
+            // La palomita (Tick)
+            &:after {
+                content: "";
+                position: absolute;
+                display: none;
+                left: 7px;
+                top: 2px;
+                width: 6px;
+                height: 12px;
+                border: solid $bg-dark-base;
+                border-width: 0 3px 3px 0;
+                transform: rotate(45deg);
+            }
+        }
+
+        .points-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .points-title {
+                font-weight: $font-weight-black;
+                font-size: 1.1rem;
+                color: $text-light-primary;
+            }
+            .points-subtitle {
+                font-size: 0.85rem;
+                color: $text-light-muted;
+                line-height: 1.4;
+                small { font-weight: $font-weight-bold; }
+            }
+        }
+    }
+
+    // --- COLUMNA DERECHA (Resumen de Cobro) ---
+    .checkout-sidebar {
+        .payment-card {
+            background-color: $bg-dark-surface-alt; // Un poco más claro para resaltar
+            border-radius: $radius-md;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: $space-md;
+            box-shadow: $shadow-dark;
+
+            @include breakpoint(tablet) {
+                padding: $space-lg;
+                border-radius: $radius-lg;
+                position: sticky; // Efecto Sticky en PC
+                top: 20px;
+            }
+
+            h3 {
+                color: $color-primary;
+                margin-top: 0;
+                margin-bottom: $space-md;
+                font-size: 1.3rem;
+                font-weight: $font-weight-black;
+            }
+
+            .price-breakdown {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: $space-lg;
+
+                .total-line {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    color: $text-light-muted;
+                    font-size: 0.95rem;
+
+                    &.discount { color: #4cd964; font-weight: $font-weight-bold; }
+                    
+                    &.final {
+                        color: $text-light-primary;
+                        font-size: 1.5rem;
+                        font-weight: $font-weight-black;
+                    }
+                }
+            }
+
+            // Etiqueta de "Pago contra entrega"
+            .payment-info {
+                background: rgba(255, 255, 255, 0.03);
+                padding: 12px;
+                border-radius: $radius-sm;
+                margin-bottom: $space-lg;
+                
+                p {
+                    margin: 0;
+                    font-size: 0.85rem;
+                    color: $text-light-muted;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    svg { color: $color-primary; }
+                }
+            }
+
+            // Botón Gigante
+            .btn-order-final {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                padding: 16px;
+                font-size: 1.1rem;
+                font-weight: $font-weight-black;
+                border-radius: $radius-md;
+                margin-bottom: 15px;
+                border: none;
+                background-color: $color-primary;
+                color: $text-dark;
+                cursor: pointer;
+                transition: $transition-fast;
+
+                &:hover {
+                    background-color: $color-primary-hover;
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba($color-primary, 0.3);
+                }
+
+                &:disabled {
+                    background-color: #555;
+                    color: #888;
+                    cursor: not-allowed;
+                    transform: none;
+                    box-shadow: none;
+                }
+            }
+
+            // Nota de seguridad abajo del botón
+            .safe-checkout {
+                text-align: center;
+                font-size: 0.75rem;
+                color: $text-light-muted;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 6px;
+                margin: 0;
+            }
+        }
+    }
+}

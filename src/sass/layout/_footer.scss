@@ -1,0 +1,161 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.main-footer {
+    background-color: $bg-dark-base;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: $space-xxl;
+    font-family: $roboto-font;
+    color: $text-light-muted;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 $space-lg;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr; // Móvil: 1 columna
+        gap: $space-xl;
+        margin-bottom: $space-xxl;
+
+        @include breakpoint(tablet) {
+            grid-template-columns: repeat(2, 1fr); // Tablet: 2 columnas
+        }
+
+        @include breakpoint(tablethorizontal) {
+            grid-template-columns: 2fr 1fr 1fr 1.5fr; // PC: 4 columnas proporcionales
+        }
+    }
+
+    .footer-col {
+        h3 {
+            color: $text-light-primary;
+            font-size: 1.1rem;
+            font-weight: $font-weight-black;
+            margin-top: 0;
+            margin-bottom: $space-md;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                margin-bottom: 12px;
+                &:last-child { margin-bottom: 0; }
+
+                a {
+                    color: $text-light-muted;
+                    text-decoration: none;
+                    font-size: 0.95rem;
+                    transition: $transition-fast;
+
+                    &:hover {
+                        color: $color-primary;
+                        padding-left: 5px; // Pequeño efecto de movimiento
+                    }
+                }
+            }
+        }
+
+        // Estilos para la lista con iconos de Contacto
+        .contact-info {
+            li {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                font-size: 0.95rem;
+                line-height: 1.5;
+
+                svg {
+                    color: $color-primary;
+                    flex-shrink: 0;
+                    margin-top: 3px;
+                }
+            }
+        }
+    }
+
+    // Columna de Marca
+    .brand-col {
+        .logo {
+            display: inline-block;
+            font-size: 1.8rem;
+            font-weight: $font-weight-black;
+            color: $text-light-primary;
+            text-decoration: none;
+            margin-bottom: 15px;
+
+            span { color: $color-primary; }
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background-color: $bg-dark-surface;
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 50%;
+                color: $text-light-primary;
+                transition: $transition-fast;
+
+                &:hover {
+                    background-color: $color-primary;
+                    color: $text-dark;
+                    border-color: $color-primary;
+                    transform: translateY(-3px);
+                }
+            }
+        }
+    }
+
+    // Pie de página (Copyright y Créditos)
+    .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: $space-lg 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: center;
+        font-size: 0.85rem;
+
+        @include breakpoint(tablet) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        p { margin: 0; }
+
+        .dev-credits {
+            color: rgba(255, 255, 255, 0.4);
+            
+            a {
+                color: $text-light-muted;
+                text-decoration: none;
+                font-weight: $font-weight-bold;
+                transition: $transition-fast;
+
+                &:hover { color: $color-primary; }
+            }
+        }
+    }
+}

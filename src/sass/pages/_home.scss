@@ -1,0 +1,100 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.selection-screen {
+    background-color: $bg-dark-base;
+}
+
+// 2. EL CONTENEDOR: Diseño Mobile-First
+.split-container {
+    display: flex;
+    flex-direction: column; // Por defecto (Móvil) es vertical
+    height: 100vh; 
+    width: 100vw;  
+    position: relative;
+    font-family: $roboto-font;
+
+    // Cuando llega a Tablet (768px), cambia a horizontal
+    @include breakpoint(tablet) {
+        flex-direction: row; 
+    }
+
+    .choice {
+        flex: 1; 
+        display: flex;
+        flex-direction: column; 
+        align-items: center;    
+        justify-content: center; 
+        transition: $transition-bounce; 
+        position: relative;
+        text-decoration: none;
+
+        // Lado Alitas (Negro)
+        &.alitas {
+            background-color: $bg-dark-base;
+            color: $text-light-primary;
+            
+            .btn {
+                border: 2px solid $text-light-primary;
+                color: $text-light-primary;
+                &:hover {
+                    background-color: $text-light-primary;
+                    color: $text-dark;
+                }
+            }
+        }
+
+        // Lado Birria (Blanco)
+        &.birria {
+            background-color: $text-light-primary;
+            color: $text-dark;
+
+            .btn {
+                border: 2px solid $text-dark;
+                color: $text-dark;
+                &:hover {
+                    background-color: $text-dark;
+                    color: $text-light-primary;
+                }
+            }
+        }
+
+        // Efecto hover (Solo se activa en pantallas grandes)
+        @include breakpoint(tablet) {
+            &:hover {
+                flex: 1.2; 
+            }
+        }
+
+        .content {
+            z-index: 10;
+            text-align: center;
+            padding: $space-lg;
+            transition: $transition-normal;
+
+            h2 {
+                font-size: clamp(2.5rem, 8vw, 4rem); 
+                text-transform: uppercase;
+                letter-spacing: 4px;
+                margin-bottom: $space-xs;
+                font-weight: $font-weight-bold;
+            }
+
+            p {
+                font-size: 1.2rem;
+                margin-bottom: $space-lg;
+                opacity: 0.9;
+            }
+
+            .btn {
+                display: inline-block;
+                padding: $space-sm 2.5rem;
+                text-decoration: none;
+                text-transform: uppercase;
+                font-weight: $font-weight-bold;
+                letter-spacing: 2px;
+                transition: $transition-normal;
+            }
+        }
+    }
+}

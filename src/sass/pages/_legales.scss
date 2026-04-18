@@ -1,0 +1,87 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.legal-page {
+    background-color: $bg-dark-base;
+    min-height: 100vh;
+    padding-top: 120px; // Espacio seguro para el navbar
+    padding-bottom: $space-xxl;
+    font-family: $roboto-font;
+    color: $text-light-primary;
+
+    .container {
+        max-width: 800px; // Diseño angosto ideal para lectura cómoda
+        margin: 0 auto;
+        padding: 0 $space-sm;
+
+        @include breakpoint(tablet) { padding: 0 $space-lg; }
+    }
+
+    .legal-header {
+        text-align: center;
+        margin-bottom: $space-xl;
+        padding-bottom: $space-md;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+        h1 {
+            font-size: 2rem;
+            font-weight: $font-weight-black;
+            color: $color-primary;
+            margin-top: 0;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+
+            @include breakpoint(tablet) { font-size: 2.8rem; }
+        }
+
+        p {
+            color: $text-light-muted;
+            font-size: 0.9rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    }
+
+    .legal-content {
+        background-color: $bg-dark-surface;
+        padding: $space-md;
+        border-radius: $radius-md;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: $shadow-dark;
+
+        @include breakpoint(tablet) {
+            padding: $space-xl;
+            border-radius: $radius-lg;
+        }
+
+        section {
+            margin-bottom: $space-xl;
+
+            &:last-child { margin-bottom: 0; }
+
+            h2 {
+                font-size: 1.2rem;
+                font-weight: $font-weight-bold;
+                color: $text-light-primary;
+                margin-top: 0;
+                margin-bottom: 15px;
+                border-left: 4px solid $color-primary;
+                padding-left: 12px;
+
+                @include breakpoint(tablet) { font-size: 1.4rem; }
+            }
+
+            p {
+                color: $text-light-muted;
+                line-height: 1.7;
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+
+                @include breakpoint(tablet) { font-size: 1rem; }
+
+                strong { color: $text-light-primary; }
+            }
+        }
+    }
+}

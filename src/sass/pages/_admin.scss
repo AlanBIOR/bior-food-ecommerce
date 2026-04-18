@@ -1,0 +1,580 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.admin-page {
+    background-color: $bg-dark-base;
+    min-height: 100vh;
+    color: $text-light-primary;
+    padding-bottom: $space-xl;
+    font-family: $roboto-font;
+
+    // --- CONTENEDOR MÁS AJUSTADO EN MÓVIL ---
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 12px; // Menos espacio muerto a los lados en phone
+
+        @include breakpoint(tablet) { padding: 0 $space-lg; }
+    }
+
+    // --- 1. BANNER SUPERIOR COMPACTO ---
+    .admin-header-banner {
+        background: linear-gradient(180deg, $bg-dark-surface 0%, $bg-dark-base 100%);
+        padding: 20px 0; // Reducido drásticamente para móvil
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 15px; // Menos gap con el menú
+        text-align: center;
+
+        @include breakpoint(tablet) {
+            text-align: left;
+            padding: 40px 0;
+            margin-bottom: $space-xl;
+        }
+
+        h1 {
+            font-size: 1.4rem; // Mucho más pequeño en móvil
+            font-weight: $font-weight-black;
+            margin: 0;
+            text-transform: uppercase;
+            
+            @include breakpoint(tablet) { font-size: 2.2rem; }
+        }
+
+        p {
+            color: $text-light-muted;
+            margin-top: 4px;
+            font-size: 0.8rem; // Texto de soporte más fino
+            span { color: $color-primary; font-weight: $font-weight-bold; }
+        }
+    }
+
+    // --- 2. GRID PRINCIPAL ---
+    .admin-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px; // Gap muy pequeño en móvil
+
+        @include breakpoint(tablet) {
+            grid-template-columns: 240px 1fr;
+            gap: $space-xl;
+            align-items: start;
+        }
+    }
+
+    // --- 3. SIDEBAR COMPACTO ---
+    .admin-sidebar {
+        @include breakpoint(tablet) {
+            position: sticky;
+            top: 20px;
+        }
+
+        .admin-nav-menu {
+            display: flex;
+            gap: 8px; // Botones más juntos
+            overflow-x: auto;
+            padding-bottom: 5px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            &::-webkit-scrollbar { display: none; }
+
+            @include breakpoint(tablet) {
+                flex-direction: column;
+                padding-bottom: 0;
+            }
+
+            .nav-item {
+                flex: 0 0 auto;
+                background: $bg-dark-surface;
+                border: 1px solid rgba(255,255,255,0.05);
+                color: $text-light-muted;
+                padding: 10px 16px; // Botones menos altos
+                border-radius: $radius-md;
+                font-size: 0.85rem; // Letra más compacta
+                font-weight: $font-weight-bold;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+
+                svg { width: 16px; height: 16px; }
+
+                &.active {
+                    background: rgba($color-primary, 0.15);
+                    color: $color-primary;
+                    border-color: $color-primary;
+                }
+            }
+        }
+    }
+
+    // --- 4. CONTENIDO PRINCIPAL Y TABLAS ---
+    .admin-main {
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+
+            @include breakpoint(tablet) {
+                flex-direction: row;
+                justify-content: space-between;
+                margin-bottom: $space-lg;
+            }
+
+            h2 { font-size: 1.2rem; margin: 0; font-weight: $font-weight-black; }
+            .btn-sm { 
+                padding: 8px 16px;
+                font-size: 0.85rem;
+                background-color: $color-primary;
+                color: $text-dark;
+                border: none;
+                border-radius: $radius-sm;
+                font-weight: $font-weight-black;
+                text-transform: uppercase;
+                cursor: pointer;
+
+                &:hover { background-color: $color-primary-hover; }
+            }
+        }
+
+        .admin-card {
+            background-color: $bg-dark-surface;
+            border-radius: $radius-md;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px; // Card más pegada al borde en móvil
+
+            @include breakpoint(tablet) { padding: $space-lg; border-radius: $radius-lg; }
+        }
+
+        /* --- REDISEÑO ESTRICTO DE LA TABLA MÓVIL --- */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            display: block;
+
+            @include breakpoint(tablet) { display: table; }
+
+            thead {
+                display: none;
+                @include breakpoint(tablet) { display: table-header-group; }
+                
+                th { text-align: left; padding: 12px; color: $text-light-muted; font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            }
+
+            tbody {
+                display: block;
+                @include breakpoint(tablet) { display: table-row-group; }
+            }
+
+            tr {
+                display: block;
+                background: rgba(0, 0, 0, 0.2); // Fondo más oscuro para la tarjeta
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: $radius-md;
+                margin-bottom: 15px;
+                padding: 12px 15px; // Padding interno de la tarjeta
+
+                @include breakpoint(tablet) {
+                    display: table-row;
+                    background: transparent;
+                    border: none;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+                    padding: 0; margin-bottom: 0;
+                }
+            }
+
+            td {
+                display: grid; // GRID EN LUGAR DE FLEX PARA ALINEACIÓN PERFECTA
+                grid-template-columns: 90px 1fr; // 90px fijos para la etiqueta, el resto para el contenido
+                gap: 10px;
+                align-items: center;
+                padding: 8px 0;
+                border-bottom: 1px dashed rgba(255, 255, 255, 0.05); // Línea divisoria sutil
+                font-size: 0.9rem;
+                text-align: right; // El texto del contenido se va a la derecha
+
+                &:last-child { border-bottom: none; padding-bottom: 0; }
+                &:first-child { padding-top: 0; }
+
+                @include breakpoint(tablet) {
+                    display: table-cell;
+                    padding: 15px 12px;
+                    text-align: left;
+                    border-bottom: none;
+                }
+
+                // Generación de etiquetas
+                &::before {
+                    content: attr(data-label);
+                    font-weight: $font-weight-black;
+                    color: $text-light-muted;
+                    font-size: 0.65rem;
+                    text-transform: uppercase;
+                    text-align: left; // La etiqueta siempre a la izquierda
+                    letter-spacing: 0.5px;
+
+                    @include breakpoint(tablet) { display: none; }
+                }
+
+                // Ajustes internos
+                img { width: 45px; height: 45px; border-radius: $radius-sm; justify-self: end; @include breakpoint(tablet){ justify-self: start; } }
+                
+                ul { 
+                    text-align: right; 
+                    @include breakpoint(tablet) { text-align: left; }
+                }
+            }
+        }
+    }
+}
+
+// --- 5. COMPONENTES GLOBALES ---
+.table-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end; // Alineamos botones a la derecha en móvil
+    width: 100%;
+    
+    @include breakpoint(tablet) { justify-content: flex-start; width: auto; }
+
+    .btn-icon {
+        width: 36px; height: 36px;
+        background: $bg-dark-surface-alt;
+        border: none;
+        border-radius: $radius-sm;
+        color: $text-light-primary;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.1rem;
+        cursor: pointer;
+
+        &.edit:hover { background: rgba($color-primary, 0.2); color: $color-primary; }
+        &.delete:hover { background: rgba(#ff3b30, 0.2); color: #ff3b30; }
+    }
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 5px; // Cuadrado redondeado se ve más pro
+    font-size: 0.65rem;
+    font-weight: $font-weight-black;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    justify-self: end; // Lo empuja a la derecha en el grid
+    
+    @include breakpoint(tablet) { justify-self: start; }
+
+    &.pendiente { background: rgba(#ffc107, 0.15); color: #ffc107; border: 1px solid rgba(#ffc107, 0.3); }
+    &.preparando { background: rgba(#17a2b8, 0.15); color: #17a2b8; border: 1px solid rgba(#17a2b8, 0.3); }
+    &.entregado { background: rgba(#28a745, 0.15); color: #28a745; border: 1px solid rgba(#28a745, 0.3); }
+    &.cancelado { background: rgba(#ff3b30, 0.15); color: #ff3b30; border: 1px solid rgba(#ff3b30, 0.3); }
+}
+
+// --- 6. MODALES ---
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+    display: none; justify-content: center; align-items: center; z-index: 2000; padding: 15px;
+    &.active { display: flex; }
+}
+
+
+// --- 6. MODALES (Glassmorphism & Formularios) ---
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: $space-sm;
+
+    &.active { display: flex; }
+}
+
+.admin-modal {
+    background-color: $bg-dark-surface;
+    width: 100%;
+    max-width: 550px;
+    border-radius: $radius-lg;
+    border: 1px solid rgba($color-primary, 0.2);
+    box-shadow: $shadow-dark;
+    padding: $space-md;
+    animation: modalAppear 0.4s $transition-bounce;
+
+    @include breakpoint(tablet) { padding: $space-xl; }
+
+    // Modal específico para pedidos (más angosto)
+    &.modal-sm {
+        max-width: 420px;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $space-lg;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+        h2 { color: $color-primary; font-size: 1.4rem; font-weight: $font-weight-black; margin: 0; }
+        .close-modal { background: none; border: none; color: $text-light-muted; font-size: 2rem; cursor: pointer; transition: $transition-fast; }
+        .close-modal:hover { color: $text-light-primary; }
+    }
+
+    // Estilos globales para cualquier input dentro del modal
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 15px; // Separación entre campos si no hay grid
+
+        label { color: $text-light-muted; font-size: 0.85rem; font-weight: $font-weight-bold; }
+        
+        input, select, textarea {
+            width: 100%;
+            background: $bg-dark-base;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: $radius-md;
+            padding: 14px;
+            color: $text-light-primary;
+            font-family: $roboto-font;
+            font-size: 1rem;
+            transition: $transition-fast;
+            
+            &:focus { 
+                outline: none; 
+                border-color: $color-primary; 
+                box-shadow: 0 0 0 3px rgba($color-primary, 0.15); 
+            }
+        }
+
+        // Reset de la flecha nativa fea del select y añadir una flecha BIOR naranja
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ff9f0a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 18px;
+            padding-right: 40px;
+            cursor: pointer;
+
+            option {
+                background-color: $bg-dark-surface;
+                color: $text-light-primary;
+            }
+        }
+    }
+
+    // Grid opcional para el modal de productos
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: $space-md;
+
+        .input-group {
+            margin-bottom: 0; // El grid ya maneja el gap
+            grid-column: span 6;
+            
+            &.price-input { 
+                grid-column: span 6; 
+                @include breakpoint(tablet) { grid-column: span 2; }
+            }
+        }
+    }
+
+    // Botones de acción del modal (Actualizar y Eliminar)
+    .admin-form-actions {
+        display: grid;
+        grid-template-columns: 1fr 60px; // El botón primario toma todo, el de basura 60px
+        gap: 10px;
+        margin-top: $space-xl;
+        align-items: stretch;
+
+        .btn-primary {
+            height: 52px; // Altura fija para que ambos botones coincidan
+            margin: 0;
+            background-color: $color-primary;
+            color: $text-dark;
+            border: none;
+            border-radius: $radius-md;
+            font-weight: $font-weight-black;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: $transition-fast;
+
+            &:hover { background-color: $color-primary-hover; transform: translateY(-2px); }
+        }
+
+        .btn-delete-alt {
+            height: 52px;
+            background: rgba(#ff3b30, 0.1);
+            border: 2px solid rgba(#ff3b30, 0.3);
+            color: #ff3b30;
+            border-radius: $radius-md;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: $transition-fast;
+
+            &:hover { background: #ff3b30; color: $text-light-primary; border-color: #ff3b30; }
+        }
+    }
+}
+
+.admin-modal {
+    background-color: $bg-dark-surface;
+    width: 100%;
+    max-width: 700px; // Lo hacemos un poco más ancho para que respiren los precios
+    border-radius: $radius-lg;
+    border: 1px solid rgba($color-primary, 0.2);
+    box-shadow: $shadow-dark;
+    padding: $space-md;
+
+    @include breakpoint(tablet) { 
+        padding: $space-xl; 
+    }
+
+    // --- CABECERA DEL MODAL ---
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $space-lg;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+        h2 { 
+            color: $color-primary; 
+            font-size: 1.5rem; 
+            font-weight: $font-weight-black; 
+            margin: 0; 
+        }
+        
+        .close-modal { 
+            background: none; 
+            border: none; 
+            color: $text-light-muted; 
+            font-size: 2rem; 
+            cursor: pointer; 
+            transition: $transition-fast; 
+            
+            &:hover { color: $text-light-primary; }
+        }
+    }
+
+    // --- FORMULARIO Y GRID ---
+    .admin-form {
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr; // Móvil: 1 columna
+            gap: 15px;
+
+            @include breakpoint(tablet) {
+                grid-template-columns: repeat(6, 1fr); // PC: 6 columnas fraccionadas
+                gap: 20px;
+            }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            // Distribución inteligente en PC
+            @include breakpoint(tablet) {
+                grid-column: span 3; // Nombre y Descripción ocupan mitad y mitad (3 de 6)
+
+                &.price-input {
+                    grid-column: span 2; // Los precios ocupan una tercera parte (2 de 6)
+                }
+
+                &:last-child {
+                    grid-column: span 6; // El input de imagen ocupa todo el ancho
+                }
+            }
+
+            label {
+                color: $text-light-muted;
+                font-size: 0.85rem;
+                font-weight: $font-weight-bold;
+                letter-spacing: 0.5px;
+            }
+
+            input {
+                width: 100%;
+                box-sizing: border-box; // ¡Esta es la regla mágica que evita que se desborden!
+                background-color: $bg-dark-base;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: $radius-md;
+                padding: 12px 15px;
+                color: $text-light-primary;
+                font-family: $roboto-font;
+                font-size: 1rem;
+                transition: $transition-fast;
+
+                &:focus {
+                    outline: none;
+                    border-color: $color-primary;
+                    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+                }
+            }
+
+            // Diseño especial para el input de Archivo
+            input[type="file"] {
+                padding: 8px;
+                background-color: rgba(255, 255, 255, 0.02);
+                border: 1px dashed rgba(255, 255, 255, 0.2);
+                color: $text-light-muted;
+                cursor: pointer;
+
+                &::file-selector-button {
+                    background-color: rgba($color-primary, 0.1);
+                    color: $color-primary;
+                    border: 1px solid $color-primary;
+                    padding: 8px 16px;
+                    border-radius: $radius-sm;
+                    font-weight: $font-weight-bold;
+                    cursor: pointer;
+                    margin-right: 15px;
+                    transition: $transition-fast;
+                }
+
+                &::file-selector-button:hover {
+                    background-color: $color-primary;
+                    color: $text-dark;
+                }
+            }
+        }
+
+        // --- BOTÓN GUARDAR ---
+        .btn-primary {
+            background-color: $color-primary;
+            color: $text-dark;
+            border: none;
+            border-radius: $radius-md;
+            padding: 15px;
+            font-weight: $font-weight-black;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: $transition-fast;
+            font-family: $roboto-font;
+            
+            // Usamos !important por si el estilo en línea de tu HTML está interfiriendo
+            background-color: $color-primary !important;
+            color: $text-dark !important;
+
+            &:hover {
+                background-color: $color-primary-hover !important;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba($color-primary, 0.3);
+            }
+        }
+    }
+}

@@ -1,0 +1,237 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.profile-page {
+    background-color: $bg-dark-base;
+    color: $text-light-primary;
+    padding-bottom: $space-xxl;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 $space-lg;
+    }
+
+    // 1. Banner Superior
+    .profile-header-banner {
+        background: linear-gradient(180deg, $bg-dark-surface 0%, $bg-dark-base 100%);
+        padding: 60px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: center;
+        margin-bottom: $space-xl;
+
+        @include breakpoint(tablet) { text-align: left; }
+
+        h1 { 
+            font-size: 2.5rem; 
+            font-weight: $font-weight-black; 
+            margin: 0;
+            letter-spacing: -1px;
+        }
+        p { 
+            color: $text-light-muted; 
+            margin-top: 10px; 
+            font-size: 1.1rem; 
+            span { color: $color-primary; font-weight: $font-weight-bold; }
+        }
+    }
+
+    // 2. Grid Principal
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $space-xl;
+
+        @include breakpoint(tablet) {
+            grid-template-columns: 350px 1fr;
+            align-items: start;
+        }
+    }
+
+    // 3. Sidebar: Stats Card (Puntos)
+    .stats-card {
+        background-color: $bg-dark-surface;
+        padding: 40px $space-xl;
+        border-radius: $radius-lg;
+        text-align: center;
+        border: 1px solid rgba($color-primary, 0.1);
+        position: sticky;
+        top: 100px;
+        transition: $transition-fast;
+
+        &:hover {
+            border-color: rgba($color-primary, 0.4);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .points-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+
+            svg { 
+                width: 50px; 
+                height: 50px; 
+                color: $color-primary;
+                filter: drop-shadow(0 0 10px rgba($color-primary, 0.3));
+            }
+            .label { 
+                color: $text-light-muted; 
+                font-size: 0.75rem; 
+                text-transform: uppercase; 
+                letter-spacing: 2px; 
+            }
+            .value { 
+                font-size: 3rem; 
+                font-weight: $font-weight-black; 
+                color: $text-light-primary;
+                line-height: 1;
+            }
+        }
+
+        .stats-info { 
+            font-size: 0.95rem; 
+            color: $text-light-muted; 
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn-menu-link {
+            color: $color-primary;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            &:hover { text-decoration: underline; filter: brightness(1.2); }
+        }
+    }
+
+    // 4. Sección de Formularios (Main)
+    .settings-card {
+        background-color: $bg-dark-surface;
+        padding: 35px;
+        border-radius: $radius-lg;
+        margin-bottom: $space-lg;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+
+        h3 { 
+            font-size: 1.5rem; 
+            margin-bottom: 30px; 
+            border-left: 4px solid $color-primary; 
+            padding-left: 15px;
+            color: $text-light-primary;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+
+            @include breakpoint(tablet) {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    }
+
+    // 5. Grupos de Input y Estados
+    .input-group {
+        position: relative;
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: $text-light-muted;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: $bg-dark-surface-alt;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: $radius-md;
+            color: $text-light-primary;
+            font-family: $roboto-font;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+
+            &:focus {
+                outline: none;
+                border-color: $color-primary;
+                box-shadow: 0 0 0 4px rgba($color-primary, 0.1);
+            }
+
+            // Estilo para inputs bloqueados
+            &[readonly], &.input-disabled {
+                background-color: rgba(0, 0, 0, 0.2);
+                border-color: rgba(255, 255, 255, 0.05);
+                color: rgba(255, 255, 255, 0.4);
+                cursor: not-allowed;
+            }
+        }
+
+        // Icono de candado para inputs de solo lectura
+        .lock-icon {
+            position: absolute;
+            right: 15px;
+            bottom: 14px;
+            color: #ff3b30;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        small {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+    }
+
+    // 6. Botones de Acción
+    .btn-primary {
+        background-color: $color-primary;
+        color: $text-dark;
+        border: none;
+        padding: 16px 30px;
+        border-radius: $radius-md;
+        font-weight: $font-weight-black;
+        cursor: pointer;
+        transition: $transition-fast;
+        width: 100%;
+
+        @include breakpoint(tablet) { width: auto; min-width: 200px; }
+
+        &:hover {
+            background-color: $color-primary-hover;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba($color-primary, 0.2);
+        }
+    }
+
+    .btn-outline {
+        background-color: transparent;
+        border: 2px solid $color-primary;
+        color: $color-primary;
+        padding: 14px 30px;
+        border-radius: $radius-md;
+        font-weight: $font-weight-bold;
+        cursor: pointer;
+        transition: $transition-fast;
+        width: 100%;
+
+        @include breakpoint(tablet) { width: auto; }
+
+        &:hover {
+            background-color: rgba($color-primary, 0.1);
+            transform: translateY(-2px);
+        }
+    }
+}

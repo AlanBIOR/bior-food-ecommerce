@@ -1,0 +1,15 @@
+# Configuración de base de datos (CRÍTICO)
+src/config/database.php
+
+# Archivos de sistema y editores
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs y temporales
+*.log
+npm-debug.log*
+
+# Carpetas de dependencias (si llegas a usar npm o composer)
+node_modules/
+vendor/

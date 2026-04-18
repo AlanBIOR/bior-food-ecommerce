@@ -1,0 +1,222 @@
+// src/sass/layout/_nav.scss
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.main-nav {
+    background-color: $bg-dark-base;
+    border-bottom: 1px solid rgba($text-light-primary, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: $space-sm $space-lg;
+        max-width: $bp-desktop-xl;
+        margin: 0 auto;
+    }
+
+    .logo {
+        color: $text-light-primary;
+        text-decoration: none;
+        font-size: 1.5rem;
+        font-weight: $font-weight-black;
+        letter-spacing: 1px;
+        
+        span { color: $color-primary; }
+    }
+
+    /* Checkbox oculto para la hamburguesa */
+    .menu-toggle-checkbox { display: none; }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        z-index: 1001;
+
+        span {
+            width: 30px; height: 3px;
+            background-color: $text-light-primary;
+            transition: $transition-normal;
+        }
+
+        @include breakpoint(tablet) { display: none; }
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: $bg-dark-base;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $space-md;
+        max-height: 0;
+        overflow: hidden;
+        transition: $transition-bounce;
+
+        // Enlaces principales del nav
+        > a {
+            color: $text-light-primary;
+            text-decoration: none;
+            font-weight: $font-weight-bold;
+            &:hover { color: $color-primary; }
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: $space-sm;
+            flex-direction: column;
+            width: 90%;
+            margin-bottom: $space-md;
+
+            // Enlaces genéricos de auth (Login/Registro)
+            > a {
+                text-align: center;
+                padding: 10px 20px;
+                border-radius: $radius-md;
+                text-decoration: none;
+                font-weight: $font-weight-bold;
+            }
+
+            .btn-login { border: 1px solid $text-light-primary; color: $text-light-primary; }
+            .btn-register { background-color: $color-primary; color: $text-dark; }
+
+            // =========================================
+            // DROPDOWN DE USUARIO (Mobile-First)
+            // =========================================
+            .user-profile-dropdown {
+                position: relative;
+                width: 100%;
+                
+                .btn-user-trigger {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    background-color: transparent; 
+                    color: $text-light-primary;
+                    border: 1px solid rgba($text-light-primary, 0.2);
+                    padding: 10px 16px;
+                    border-radius: $radius-md;
+                    font-family: $roboto-font;
+                    font-weight: $font-weight-bold;
+                    cursor: pointer;
+                    transition: $transition-fast;
+                    width: 100%; 
+
+                    @include breakpoint(tablet) {
+                        width: auto;
+                    }
+
+                    span { color: $color-primary; }
+                    .chevron { transition: $transition-fast; }
+
+                    &:hover {
+                        border-color: $color-primary;
+                        background-color: rgba($color-primary, 0.05);
+                    }
+                }
+
+                .dropdown-menu {
+                    display: none; // Oculto por defecto
+                    flex-direction: column;
+                    width: 100%;
+                    
+                    // ESTILOS PARA MÓVIL
+                    background-color: transparent;
+                    border: none;
+                    box-shadow: none;
+                    padding: 0;
+                    margin-top: $space-xs;
+
+                    @include breakpoint(tablet) {
+                        // ESTILOS PARA ESCRITORIO
+                        position: absolute;
+                        top: 100%;
+                        right: 0;
+                        width: 200px;
+                        background-color: $bg-dark-surface;
+                        border: 1px solid rgba($color-primary, 0.2);
+                        box-shadow: $shadow-dark;
+                        padding: $space-xs;
+                        border-radius: $radius-md;
+                    }
+
+                    a {
+                        padding: 12px 16px;
+                        color: $text-light-primary !important;
+                        text-decoration: none;
+                        font-size: 0.95rem;
+                        border-radius: $radius-sm;
+                        transition: $transition-fast;
+                        text-align: center;
+                        font-weight: $font-weight-regular !important;
+
+                        @include breakpoint(tablet) {
+                            text-align: left;
+                            font-size: 0.9rem;
+                        }
+
+                        &:hover {
+                            background-color: rgba($text-light-primary, 0.1);
+                            color: $color-primary !important;
+                        }
+
+                        &.logout {
+                            color: #f44336 !important;
+                            border-top: 1px solid rgba($text-light-primary, 0.1);
+                            margin-top: 4px;
+
+                            &:hover { background-color: rgba(#f44336, 0.1); }
+                        }
+                    }
+                }
+
+                // Activación por JavaScript
+                &.active {
+                    .dropdown-menu {
+                        display: flex;
+                    }
+                    .chevron {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+        }
+
+        // Layout Desktop
+        @include breakpoint(tablet) {
+            position: static;
+            width: auto;
+            flex-direction: row;
+            max-height: none;
+            overflow: visible;
+
+            .auth-buttons {
+                flex-direction: row;
+                width: auto;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    /* Animación Menú Móvil */
+    .menu-toggle-checkbox:checked ~ .nav-links {
+        max-height: 500px; // Aumentado ligeramente para acomodar el dropdown abierto
+        padding: $space-md 0;
+        border-bottom: 1px solid rgba($text-light-primary, 0.1);
+    }
+
+    .menu-toggle-checkbox:checked ~ .hamburger {
+        span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        span:nth-child(2) { opacity: 0; }
+        span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    }
+}

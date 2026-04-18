@@ -1,0 +1,47 @@
+# ----------------------------------------------------------------------
+# BIOR Food & Grill - Configuración del Servidor
+# ----------------------------------------------------------------------
+
+# 1. SEGURIDAD BÁSICA: Evita que la gente vea tus carpetas si no hay un index
+Options -Indexes
+
+# 2. DEFINIR PÁGINA DE INICIO
+DirectoryIndex index.php
+
+# 3. ENCENDER MOTOR DE REESCRITURA
+RewriteEngine On
+
+# 4. FORZAR HTTPS (Fundamental para HostGator/Producción)
+# Esta regla detecta si no estás en HTTPS y te redirige.
+# En local (.test), si no tienes SSL activo, podrías comentar estas dos líneas
+# pero Laragon suele soportar SSL sin problemas.
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 5. URLs LIMPIAS (Quitar el .php)
+# Si el usuario escribe "bior-food.test/nosotros", el servidor sirve "nosotros.php"
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# 6. MANEJO DE MIME TYPES
+<IfModule mod_mime.c>
+    # Asegura que PHP procese correctamente
+    AddType application/x-httpd-php .php
+    
+    # Soporte para JS moderno y módulos
+    AddType application/javascript .js
+    AddType application/javascript .mjs
+</IfModule>
+
+# 7. PROTECCIÓN DE ARCHIVOS SENSIBLES
+# Evita que alguien pueda leer tu .htaccess o archivos de configuración (.env, etc) desde el navegador
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 8. PÁGINAS DE ERROR PERSONALIZADAS (Opcional)
+# Si quieres que se vea pro, crea un 404.php y actívalo aquí:
+# ErrorDocument 404 /404.php

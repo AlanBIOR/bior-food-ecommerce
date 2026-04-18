@@ -1,0 +1,203 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.contacto-page {
+    background-color: $bg-dark-base;
+    min-height: 100vh;
+    padding-top: 100px; // Espacio para el navbar
+    padding-bottom: $space-xxl;
+    font-family: $roboto-font;
+    color: $text-light-primary;
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 $space-sm;
+        @include breakpoint(tablet) { padding: 0 $space-lg; }
+    }
+
+    // --- CABECERA ---
+    .contacto-header {
+        text-align: center;
+        margin-bottom: $space-xl;
+        padding: $space-lg 0;
+
+        @include breakpoint(tablet) { margin-bottom: $space-xxl; }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: $font-weight-black;
+            margin-top: 0;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+
+            span { color: $color-primary; }
+            @include breakpoint(tablet) { font-size: 3.2rem; }
+        }
+
+        p {
+            color: $text-light-muted;
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+    }
+
+    // --- GRID PRINCIPAL ---
+    .contacto-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $space-xl;
+
+        @include breakpoint(tablet) {
+            grid-template-columns: 1fr 1.5fr; // 40% Izquierda, 60% Derecha
+            gap: $space-xxl;
+        }
+    }
+
+    // --- COLUMNA IZQUIERDA: INFO ---
+    .contacto-info {
+        display: flex;
+        flex-direction: column;
+        gap: $space-md;
+
+        .info-card {
+            background-color: $bg-dark-surface;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: $radius-lg;
+            padding: $space-md;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: $transition-normal;
+
+            &:hover {
+                transform: translateY(-5px);
+                border-color: rgba($color-primary, 0.3);
+                box-shadow: $shadow-dark;
+                
+                .icon-wrapper { background-color: $color-primary; color: $text-dark; }
+            }
+
+            .icon-wrapper {
+                background-color: rgba($color-primary, 0.1);
+                color: $color-primary;
+                width: 50px;
+                height: 50px;
+                border-radius: $radius-sm;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                transition: $transition-normal;
+
+                svg { width: 24px; height: 24px; }
+            }
+
+            h3 {
+                font-size: 1.1rem;
+                font-weight: $font-weight-black;
+                color: $text-light-primary;
+                margin-top: 0;
+                margin-bottom: 5px;
+            }
+
+            p {
+                margin: 0;
+                color: $text-light-muted;
+                font-size: 0.95rem;
+                line-height: 1.5;
+
+                a {
+                    color: $color-primary;
+                    text-decoration: none;
+                    font-weight: $font-weight-bold;
+                    &:hover { text-decoration: underline; }
+                }
+
+                small { color: rgba(255, 255, 255, 0.4); }
+            }
+        }
+    }
+
+    // --- COLUMNA DERECHA: FORMULARIO ---
+    .contacto-form-section {
+        .form-container {
+            background-color: $bg-dark-surface-alt;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: $radius-lg;
+            padding: $space-lg;
+            box-shadow: $shadow-dark;
+
+            @include breakpoint(tablet) { padding: $space-xl; }
+
+            h2 {
+                color: $color-primary;
+                font-size: 1.5rem;
+                font-weight: $font-weight-black;
+                margin-top: 0;
+                margin-bottom: $space-lg;
+            }
+
+            .bior-form {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+
+                .input-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+
+                    label {
+                        color: $text-light-muted;
+                        font-size: 0.85rem;
+                        font-weight: $font-weight-bold;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                    }
+
+                    input, textarea {
+                        background-color: $bg-dark-base;
+                        border: 1px solid rgba(255, 255, 255, 0.1);
+                        border-radius: $radius-md;
+                        padding: 14px;
+                        color: $text-light-primary;
+                        font-family: $roboto-font;
+                        font-size: 1rem;
+                        transition: $transition-fast;
+
+                        &::placeholder { color: rgba(255, 255, 255, 0.3); }
+
+                        &:focus {
+                            outline: none;
+                            border-color: $color-primary;
+                            box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+                        }
+                    }
+
+                    textarea { resize: vertical; }
+                }
+
+                .w-100 { width: 100%; }
+                
+                .btn-primary {
+                    margin-top: 10px;
+                    padding: 16px;
+                    font-size: 1.05rem;
+                    border-radius: $radius-md;
+                    cursor: pointer;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    
+                    &:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 5px 15px rgba($color-primary, 0.3);
+                    }
+                }
+            }
+        }
+    }
+}

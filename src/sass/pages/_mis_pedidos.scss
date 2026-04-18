@@ -1,0 +1,217 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.mis-pedidos-page {
+    background-color: $bg-dark-base;
+    min-height: 100vh;
+    padding-top: 100px; // Espacio para el navbar fijo
+    padding-bottom: $space-xxl;
+    font-family: $roboto-font;
+
+    .container {
+        max-width: 800px; // Más angosto para que parezca una app
+        margin: 0 auto;
+        padding: 0 $space-sm;
+        
+        @include breakpoint(tablet) { padding: 0 $space-lg; }
+    }
+
+    // Cabecera
+    .page-header {
+        margin-bottom: $space-xl;
+        text-align: center;
+        
+        @include breakpoint(tablet) { text-align: left; }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: $font-weight-black;
+            color: $text-light-primary;
+            margin-top: 0;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            
+            @include breakpoint(tablet) { font-size: 2.5rem; }
+        }
+        
+        p {
+            color: $text-light-muted;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+    }
+
+    // Estado Vacío
+    .empty-state-card {
+        background-color: $bg-dark-surface;
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        border-radius: $radius-lg;
+        padding: 50px 20px;
+        text-align: center;
+        
+        p { color: $text-light-muted; margin-bottom: 20px; }
+        .btn-primary { display: inline-block; padding: 12px 25px; border-radius: $radius-md; text-decoration: none; }
+    }
+
+    // Lista de Pedidos
+    .pedidos-list {
+        display: flex;
+        flex-direction: column;
+        gap: $space-md;
+    }
+
+    // TARJETA DEL PEDIDO
+    .pedido-card {
+        background-color: $bg-dark-surface;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: $radius-lg;
+        padding: $space-md;
+        transition: $transition-normal;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+
+        @include breakpoint(tablet) {
+            padding: $space-lg;
+        }
+
+        // Efecto hover premium en PC
+        &:hover {
+            border-color: rgba($color-primary, 0.3);
+            transform: translateY(-3px);
+            box-shadow: $shadow-dark;
+        }
+
+        // 1. Cabecera (ID y Badge)
+        .pedido-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 15px;
+
+            h3 {
+                font-size: 1.2rem;
+                margin: 0;
+                font-weight: $font-weight-black;
+                color: $text-light-primary;
+
+                span { color: $color-primary; font-weight: $font-weight-regular; }
+            }
+        }
+
+        // 2. Lista de Alitas (Ticket Style)
+        .pedido-items {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+
+            li {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 0;
+                border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+
+                &:last-child { border-bottom: none; }
+
+                .item-name {
+                    color: $text-light-muted;
+                    font-size: 0.95rem;
+                }
+
+                .item-qty {
+                    background: rgba($color-primary, 0.1);
+                    color: $color-primary;
+                    padding: 4px 8px;
+                    border-radius: $radius-sm;
+                    font-size: 0.8rem;
+                    font-weight: $font-weight-black;
+                }
+            }
+        }
+
+        // 3. Footer (Total y Botones)
+        .pedido-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+            @include breakpoint(tablet) {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .pedido-total {
+                display: flex;
+                align-items: baseline;
+                gap: 10px;
+
+                span { 
+                    color: $text-light-muted; 
+                    font-size: 0.85rem; 
+                    text-transform: uppercase; 
+                    letter-spacing: 1px;
+                }
+                strong { 
+                    font-size: 1.5rem; 
+                    font-weight: $font-weight-black; 
+                    color: $text-light-primary; 
+                }
+            }
+
+            .pedido-actions {
+                text-align: right;
+
+                // Botón de Cancelar optimizado
+                .btn-cancelar-pedido {
+                    width: 100%; // Ancho completo en móvil
+                    background: transparent;
+                    border: 1px solid rgba(#ff3b30, 0.5);
+                    color: #ff3b30;
+                    padding: 12px 20px;
+                    border-radius: $radius-md;
+                    font-weight: $font-weight-bold;
+                    cursor: pointer;
+                    transition: $transition-fast;
+                    font-size: 0.95rem;
+
+                    @include breakpoint(tablet) { width: auto; padding: 10px 20px; }
+
+                    &:hover {
+                        background: #ff3b30;
+                        color: $text-light-primary;
+                        border-color: #ff3b30;
+                    }
+                }
+
+                // Textos de estado
+                .status-message {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-end;
+
+                    .main-status {
+                        font-weight: $font-weight-black;
+                        font-size: 0.95rem;
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        
+                        &.preparando { color: #17a2b8; }
+                        &.entregado { color: #28a745; }
+                        &.cancelado { color: #ff3b30; }
+                    }
+                    
+                    small {
+                        color: rgba(255, 255, 255, 0.4);
+                        font-size: 0.75rem;
+                        margin-top: 4px;
+                    }
+                }
+            }
+        }
+    }
+}

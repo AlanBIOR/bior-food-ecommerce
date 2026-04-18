@@ -1,0 +1,131 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// --- ESTILOS EXCLUSIVOS PARA LA PESTAÑA DE CONFIGURACIÓN ---
+#configuracion {
+
+    .config-preventas-card {
+        // --- VERSIÓN MÓVIL (Por defecto) ---
+        background-color: $bg-dark-surface;
+        border: 1px solid rgba($color-primary, 0.2);
+        border-radius: $radius-lg;
+        padding: $space-md;
+        max-width: 100%; 
+
+        // --- VERSIÓN PC/TABLET ---
+        @include breakpoint(tablet) {
+            max-width: 650px; 
+            padding: $space-xl;
+        }
+
+        // Caja de Estado Actual
+        .current-status-box {
+            background-color: rgba($color-primary, 0.05);
+            border-left: 4px solid $color-primary;
+            padding: 15px;
+            border-radius: 0 $radius-sm $radius-sm 0;
+            margin-bottom: $space-lg;
+
+            small {
+                color: $color-primary;
+                font-weight: $font-weight-bold;
+                text-transform: uppercase;
+                font-size: 0.8rem;
+                display: block; 
+                margin-bottom: 5px;
+            }
+
+            p {
+                margin: 0;
+                color: $text-light-primary;
+                font-size: 1.05rem;
+            }
+        }
+
+        // Formulario de Selección
+        .admin-form {
+            .input-group {
+                margin-bottom: $space-md;
+                
+                label {
+                    color: $text-light-primary;
+                    font-weight: $font-weight-bold;
+                    margin-bottom: 10px;
+                    display: block;
+                    font-size: 0.95rem;
+                }
+
+                input[type="date"] {
+                    width: 100%;
+                    box-sizing: border-box; 
+                    background-color: $bg-dark-base;
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: $radius-md;
+                    padding: 14px 15px;
+                    color: $text-light-primary;
+                    font-family: $roboto-font;
+                    font-size: 1rem;
+                    transition: $transition-fast;
+                    
+                    // Magia: Fuerza el calendario nativo a modo oscuro
+                    color-scheme: dark; 
+
+                    &:focus {
+                        outline: none;
+                        border-color: $color-primary;
+                        box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+                    }
+
+                    // Personalizamos el iconito del calendario nativo
+                    &::-webkit-calendar-picker-indicator {
+                        cursor: pointer;
+                        opacity: 0.6;
+                        transition: $transition-fast;
+                        
+                        &:hover {
+                            opacity: 1;
+                            // Un filtro CSS para darle un tono anaranjado al pasar el mouse
+                            filter: invert(60%) sepia(80%) saturate(300%) hue-rotate(350deg);
+                        }
+                    }
+                }
+
+                .help-text {
+                    color: rgba(255, 255, 255, 0.4);
+                    font-style: italic;
+                    font-size: 0.85rem;
+                    margin-top: 10px;
+                    display: block;
+                }
+            }
+
+            // --- BOTÓN REVIVIDO (Adiós botón blanco) ---
+            .btn-submit-config {
+                background-color: $color-primary !important; // Forzamos el naranja
+                color: $text-dark !important;
+                border: none;
+                width: 100%;
+                height: auto;
+                padding: 16px;
+                border-radius: $radius-md;
+                font-weight: $font-weight-black;
+                font-size: 1.05rem;
+                text-transform: uppercase;
+                cursor: pointer;
+                transition: $transition-fast;
+                margin-top: $space-md;
+                font-family: $roboto-font;
+                
+                @include breakpoint(tablet) {
+                    margin-top: $space-lg; 
+                }
+
+                &:hover {
+                    background-color: $color-primary-hover !important;
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba($color-primary, 0.3);
+                }
+            }
+        }
+    }
+}
